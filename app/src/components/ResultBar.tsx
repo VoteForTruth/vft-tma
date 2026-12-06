@@ -9,11 +9,11 @@ export function ResultBar({ pro, con }: { pro: string; con: string }) {
       {!empty && (
         <>
           <div
-            className="rounded-full bg-pro shadow-[0_0_8px_rgba(111,141,255,0.6)]"
+            className="rounded-full bg-pro shadow-[0_0_8px_rgba(0,230,185,0.6)]"
             style={{ width: `${share * 100}%` }}
           />
           <div
-            className="ml-0.5 rounded-full bg-con shadow-[0_0_8px_rgba(224,69,123,0.6)]"
+            className="ml-0.5 rounded-full bg-con shadow-[0_0_8px_rgba(210,52,138,0.6)]"
             style={{ width: `${(1 - share) * 100}%` }}
           />
         </>
