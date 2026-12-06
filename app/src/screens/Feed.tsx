@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Plus } from 'lucide-react';
 
 import { useFeed, type FeedSort } from '@/api';
 import { CreateSheet } from '@/components/ActionSheets';
@@ -53,8 +54,9 @@ export function Feed() {
         <button
           type="button"
           onClick={() => setAsking(true)}
-          className="w-full rounded-2xl bg-primary py-3 font-medium text-primary-foreground lg:order-last lg:w-auto lg:rounded-xl lg:px-5 lg:py-2"
+          className="inline-flex items-center justify-center gap-1.5 w-full rounded-2xl bg-primary py-3 font-medium text-primary-foreground lg:order-last lg:w-auto lg:rounded-xl lg:px-5 lg:py-2"
         >
+          <Plus size={18} />
           {t.actions.ask}
         </button>
         <div className="flex gap-1 rounded-xl bg-card p-1 lg:w-96">

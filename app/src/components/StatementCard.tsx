@@ -1,3 +1,5 @@
+import { ArrowBigUp } from 'lucide-react';
+
 import type { Statement } from '@/api';
 import { CURRENCY, formatGrams } from '@/format';
 import { useI18n } from '@/i18n';
@@ -10,9 +12,14 @@ import { ResultBar } from './ResultBar';
 export function StatementCard({
   statement,
   showResult,
+  contextLang,
 }: {
   statement: Statement;
   showResult: boolean;
+  // the language the card is read against: the question's for its arguments
+  // (an English question has English arguments, no badge needed), the
+  // interface language in the feed
+  contextLang?: string;
 }) {
   const { t, lang } = useI18n();
   const { votes, arguments: args, result } = statement;
@@ -34,7 +41,7 @@ export function StatementCard({
         <p className="mb-1 text-xs text-destructive">{t.pending.deleting}</p>
       )}
       <p className="text-[15px] leading-snug break-words">
-        {statement.lang && statement.lang !== lang && (
+        {statement.lang && statement.lang !== (contextLang ?? lang) && (
           <span className="mr-1.5 rounded bg-secondary px-1 py-0.5 align-middle text-[11px] text-hint uppercase">
             {statement.lang}
           </span>
@@ -88,8 +95,9 @@ export function VoteStats({ statement }: { statement: Statement }) {
       </span>
       <span>{t.votes.voters(result.voters ?? 0)}</span>
       {BigInt(votes.amount) > 0n && (
-        <span>
-          ⬆ {formatGrams(votes.amount)} {CURRENCY} ·{' '}
+        <span className="inline-flex items-center gap-1">
+          <ArrowBigUp size={14} aria-hidden />
+          {formatGrams(votes.amount)} {CURRENCY} ·{' '}
           {t.votes.interested(votes.voters)}
         </span>
       )}

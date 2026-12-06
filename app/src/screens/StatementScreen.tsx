@@ -1,5 +1,14 @@
 import { useState } from 'react';
 import { useTonAddress } from '@tonconnect/ui-react';
+import {
+  ArrowBigUp,
+  HandCoins,
+  Heart,
+  Link,
+  Plus,
+  Share2,
+  Trash2,
+} from 'lucide-react';
 
 import {
   ApiError,
@@ -122,10 +131,11 @@ export function StatementScreen({ address }: { address: string }) {
                 type="button"
                 onClick={() => setSheet({ kind: 'argument', pro: s === 'pro' })}
                 className={cn(
-                  'w-full rounded-2xl bg-card py-3 text-sm font-medium',
+                  'inline-flex items-center justify-center gap-1.5 w-full rounded-2xl bg-card py-3 text-sm font-medium',
                   s === 'pro' ? 'text-pro' : 'text-con',
                 )}
               >
+                <Plus size={16} />
                 {s === 'pro' ? t.actions.addPro : t.actions.addCon}
               </button>
               <PendingList parent={statement.address} pro={s === 'pro'} />
@@ -135,6 +145,7 @@ export function StatementScreen({ address }: { address: string }) {
                   key={arg.address}
                   statement={arg}
                   showResult={false}
+                  contextLang={statement.lang}
                 />
               ))}
             </section>
@@ -300,6 +311,7 @@ function Header({
         </div>
       </div>
 
+      {/* icons only from 380 px: below that the three labels need the room */}
       <div className="mt-4 grid grid-cols-3 gap-2 text-sm font-medium">
         {/* a question is raised in the feed; an argument adds weight to its
             side, so its button has the side's color */}
@@ -307,7 +319,7 @@ function Header({
           type="button"
           onClick={onVote}
           className={cn(
-            'rounded-xl py-2.5',
+            'inline-flex items-center justify-center gap-1.5 rounded-xl py-2.5',
             statement.depth === 0
               ? 'bg-primary text-primary-foreground'
               : statement.side === 'pro'
@@ -315,26 +327,32 @@ function Header({
                 : 'bg-con text-white',
           )}
         >
-          {statement.depth === 0
-            ? voted
-              ? t.vote.changeBoost
-              : t.actions.boost
-            : voted
-              ? t.vote.change
+          {/* raising a question vs money behind an argument */}
+          {statement.depth === 0 ? (
+            <ArrowBigUp size={16} className="shrink-0 max-[379px]:hidden" />
+          ) : (
+            <HandCoins size={16} className="shrink-0 max-[379px]:hidden" />
+          )}
+          {voted
+            ? t.vote.change
+            : statement.depth === 0
+              ? t.actions.boost
               : t.actions.support}
         </button>
         <button
           type="button"
           onClick={onDonate}
-          className="rounded-xl bg-secondary py-2.5 text-link"
+          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-secondary py-2.5 text-link"
         >
+          <Heart size={16} className="shrink-0 max-[379px]:hidden" />
           {t.actions.donate}
         </button>
         <button
           type="button"
           onClick={share}
-          className="rounded-xl bg-secondary py-2.5 text-link"
+          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-secondary py-2.5 text-link"
         >
+          <Share2 size={16} className="shrink-0 max-[379px]:hidden" />
           {t.actions.share}
         </button>
       </div>
@@ -348,16 +366,18 @@ function Header({
           <button
             type="button"
             onClick={onEditUrl}
-            className="flex-1 py-1.5 text-link"
+            className="inline-flex items-center justify-center gap-1.5 flex-1 py-1.5 text-link"
           >
+            <Link size={14} />
             {t.link.edit}
           </button>
           {canDelete && (
             <button
               type="button"
               onClick={onDelete}
-              className="flex-1 py-1.5 text-destructive"
+              className="inline-flex items-center justify-center gap-1.5 flex-1 py-1.5 text-destructive"
             >
+              <Trash2 size={14} />
               {t.remove.action}
             </button>
           )}
