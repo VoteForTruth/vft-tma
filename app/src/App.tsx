@@ -4,6 +4,7 @@ import { backButton } from '@tma.js/sdk-react';
 import { UserRound } from 'lucide-react';
 
 import { PendingResolver } from './components/Pending';
+import { config } from './config';
 import { useI18n } from './i18n';
 import { cn } from './lib/utils';
 import { navigate, useRoute } from './router';
@@ -51,7 +52,7 @@ export default function App({ inTelegram }: { inTelegram: boolean }) {
   }, [inTelegram, isRoot]);
 
   return (
-    <div className="mx-auto min-h-screen max-w-xl px-4 pt-3 pb-8">
+    <div className="mx-auto min-h-screen max-w-xl px-4 pt-3 pb-8 lg:max-w-5xl lg:px-6">
       <header className="mb-3 flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           {/* in-app back arrow only in a wide browser: Telegram has its own back
@@ -67,9 +68,12 @@ export default function App({ inTelegram }: { inTelegram: boolean }) {
               ←
             </button>
           )}
-          <button
-            type="button"
-            onClick={() => navigate({ name: 'feed' })}
+          {/* the logo leads to the landing: what the project is and how it
+              works; the feed is one step back */}
+          <a
+            href={config.landingUrl}
+            target="_blank"
+            rel="noopener"
             className="flex min-w-0 items-center gap-2 font-display text-[17px] font-semibold"
             aria-label={t.appName}
           >
@@ -78,7 +82,7 @@ export default function App({ inTelegram }: { inTelegram: boolean }) {
             <span className="hidden truncate min-[430px]:inline">
               Vote For <span className="truth font-extrabold">Truth</span>
             </span>
-          </button>
+          </a>
         </div>
         <div className="flex shrink-0 items-center gap-2">
           {/* interface language: the current one is highlighted */}
@@ -115,7 +119,12 @@ export default function App({ inTelegram }: { inTelegram: boolean }) {
         {route.name === 'statement' && (
           <StatementScreen address={route.address} />
         )}
-        {route.name === 'profile' && <Profile />}
+        {route.name === 'profile' && (
+          // a list of cards and short forms: wide lines would only stretch them
+          <div className="mx-auto max-w-xl">
+            <Profile />
+          </div>
+        )}
       </main>
     </div>
   );

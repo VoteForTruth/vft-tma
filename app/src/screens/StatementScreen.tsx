@@ -57,7 +57,6 @@ export function StatementScreen({ address }: { address: string }) {
 
   // url_history may be missing on an older indexer
   const { statement, pro, con, url_history = [] } = query.data;
-  const list = side === 'pro' ? pro : con;
 
   return (
     <div className="space-y-3">
@@ -70,7 +69,9 @@ export function StatementScreen({ address }: { address: string }) {
         urlHistory={url_history}
       />
 
-      <div className="flex gap-1 rounded-xl bg-card p-1">
+      {/* narrow screen: one side at a time, switched by the tabs; wide
+          screen: both sides next to each other, without the tabs */}
+      <div className="flex gap-1 rounded-xl bg-card p-1 lg:hidden">
         {(['pro', 'con'] as const).map((s) => (
           <button
             key={s}
@@ -91,22 +92,49 @@ export function StatementScreen({ address }: { address: string }) {
         ))}
       </div>
 
-      <button
-        type="button"
-        onClick={() => setSheet({ kind: 'argument', pro: side === 'pro' })}
-        className={cn(
-          'w-full rounded-2xl bg-card py-3 text-sm font-medium',
-          side === 'pro' ? 'text-pro' : 'text-con',
-        )}
-      >
-        {side === 'pro' ? t.actions.addPro : t.actions.addCon}
-      </button>
-
-      <PendingList parent={statement.address} pro={side === 'pro'} />
-      {list.length === 0 && <Empty text={t.statement.noArguments} />}
-      {list.map((arg) => (
-        <StatementCard key={arg.address} statement={arg} showResult={false} />
-      ))}
+      <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-4">
+        {(['pro', 'con'] as const).map((s) => {
+          const list = s === 'pro' ? pro : con;
+          return (
+            <section
+              key={s}
+              className={cn(
+                'space-y-3',
+                side === s ? 'block' : 'hidden lg:block',
+              )}
+            >
+              <h2
+                className={cn(
+                  'hidden text-sm font-semibold uppercase lg:block',
+                  s === 'pro' ? 'text-pro' : 'text-con',
+                )}
+              >
+                {s === 'pro' ? t.statement.pro : t.statement.con} ·{' '}
+                {list.length}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setSheet({ kind: 'argument', pro: s === 'pro' })}
+                className={cn(
+                  'w-full rounded-2xl bg-card py-3 text-sm font-medium',
+                  s === 'pro' ? 'text-pro' : 'text-con',
+                )}
+              >
+                {s === 'pro' ? t.actions.addPro : t.actions.addCon}
+              </button>
+              <PendingList parent={statement.address} pro={s === 'pro'} />
+              {list.length === 0 && <Empty text={t.statement.noArguments} />}
+              {list.map((arg) => (
+                <StatementCard
+                  key={arg.address}
+                  statement={arg}
+                  showResult={false}
+                />
+              ))}
+            </section>
+          );
+        })}
+      </div>
 
       {sheet?.kind === 'vote' && (
         <VoteSheet

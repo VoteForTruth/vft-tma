@@ -7,7 +7,7 @@ import './styles.css';
 import App from './App';
 import { detectLang } from './i18n';
 import { AppProviders } from './providers/AppProviders';
-import { navigate } from './router';
+import { navigate, parseRoute } from './router';
 import { initTelegram } from './telegram';
 
 const launch = initTelegram();
@@ -15,6 +15,15 @@ const launch = initTelegram();
 // t.me/<bot>/<app>?startapp=<address> opens a statement directly
 if (launch.startParam && !window.location.hash) {
   navigate({ name: 'statement', address: launch.startParam });
+} else {
+  // a shared web link (…/app/#/s/<address>) opened in a fresh tab: put the
+  // feed under it, so "back" leads to the feed and not out of the app (the
+  // logo leads to the landing)
+  const start = parseRoute(window.location.hash);
+  if (start.name !== 'feed' && window.history.length <= 1) {
+    window.history.replaceState(null, '', '#/');
+    navigate(start);
+  }
 }
 
 const lang = detectLang(launch.languageCode);

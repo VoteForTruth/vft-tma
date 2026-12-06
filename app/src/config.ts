@@ -15,4 +15,6 @@ export const config = {
   // public Telegram group for opinions, ideas and questions (as Ether's
   // @etherapp_chat); a link in the profile
   communityLink: 'https://t.me/VoteForTruthChat',
+  // the landing: what the project is and how it works; the logo in the header
+  landingUrl: 'https://votefortruth.org/',
 };

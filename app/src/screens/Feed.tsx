@@ -46,48 +46,53 @@ export function Feed() {
         </span>
         {t.beta.notice}
       </p>
-      <button
-        type="button"
-        onClick={() => setAsking(true)}
-        className="w-full rounded-2xl bg-primary py-3 font-medium text-primary-foreground"
-      >
-        {t.actions.ask}
-      </button>
-      <div className="flex gap-1 rounded-xl bg-card p-1">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            onClick={() => setSort(tab.id)}
-            className={cn(
-              'flex-1 rounded-lg py-1.5 text-sm',
-              sort === tab.id
-                ? 'bg-primary text-primary-foreground'
-                : 'text-hint',
-            )}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
-
-      {/* which topics are shown: in the interface language or in all; the
-          selected option is highlighted, like the sort tabs */}
-      <div className="flex justify-end">
-        <div className="flex gap-1 rounded-lg bg-card p-0.5 text-[13px]">
-          {[false, true].map((all) => (
+      {/* narrow screen: the ask button across the width, then the tabs and
+          the language filter under each other; wide screen: one row, the
+          tabs on the left, the filter and a compact ask button on the right */}
+      <div className="space-y-3 lg:flex lg:items-center lg:gap-3 lg:space-y-0">
+        <button
+          type="button"
+          onClick={() => setAsking(true)}
+          className="w-full rounded-2xl bg-primary py-3 font-medium text-primary-foreground lg:order-last lg:w-auto lg:rounded-xl lg:px-5 lg:py-2"
+        >
+          {t.actions.ask}
+        </button>
+        <div className="flex gap-1 rounded-xl bg-card p-1 lg:w-96">
+          {tabs.map((tab) => (
             <button
-              key={String(all)}
+              key={tab.id}
               type="button"
-              onClick={() => setAllLangs(all)}
+              onClick={() => setSort(tab.id)}
               className={cn(
-                'rounded-md px-2.5 py-1',
-                allLangs === all ? 'bg-border text-foreground' : 'text-hint',
+                'flex-1 rounded-lg py-1.5 text-sm',
+                sort === tab.id
+                  ? 'bg-primary text-primary-foreground'
+                  : 'text-hint',
               )}
             >
-              {all ? t.feed.allLangs : langName(lang, lang)}
+              {tab.label}
             </button>
           ))}
+        </div>
+
+        {/* which topics are shown: in the interface language or in all; the
+            selected option is highlighted, like the sort tabs */}
+        <div className="flex justify-end lg:ml-auto">
+          <div className="flex gap-1 rounded-lg bg-card p-0.5 text-[13px]">
+            {[false, true].map((all) => (
+              <button
+                key={String(all)}
+                type="button"
+                onClick={() => setAllLangs(all)}
+                className={cn(
+                  'rounded-md px-2.5 py-1',
+                  allLangs === all ? 'bg-border text-foreground' : 'text-hint',
+                )}
+              >
+                {all ? t.feed.allLangs : langName(lang, lang)}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -95,9 +100,12 @@ export function Feed() {
       {feed.isError && <LoadError onRetry={() => feed.refetch()} />}
       <PendingList parent={null} />
       {feed.data?.statements.length === 0 && <Empty text={t.feed.empty} />}
-      {feed.data?.statements.map((s) => (
-        <StatementCard key={s.address} statement={s} showResult />
-      ))}
+      {/* wide screen: two columns of questions, read row by row */}
+      <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0">
+        {feed.data?.statements.map((s) => (
+          <StatementCard key={s.address} statement={s} showResult />
+        ))}
+      </div>
 
       {asking && (
         <CreateSheet parent={null} pro onClose={() => setAsking(false)} />

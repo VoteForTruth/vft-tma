@@ -1,6 +1,8 @@
 import { useEffect, type PropsWithChildren } from 'react';
 
 // A bottom sheet: the usual pattern for actions in mobile and Telegram apps.
+// On a wide screen it becomes a dialog in the middle: a sheet across the
+// bottom of a monitor is far from the eyes.
 export function Sheet({
   title,
   onClose,
@@ -13,14 +15,14 @@ export function Sheet({
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-40 flex items-end justify-center">
+    <div className="fixed inset-0 z-40 flex items-end justify-center lg:items-center">
       <button
         type="button"
         aria-label="Close"
         className="absolute inset-0 bg-black/40"
         onClick={onClose}
       />
-      <div className="relative w-full max-w-xl rounded-t-2xl bg-card p-4 pb-8">
+      <div className="relative w-full max-w-xl rounded-t-2xl bg-card p-4 pb-8 lg:rounded-2xl lg:p-6">
         <h2 className="mb-3 text-[17px] font-semibold">{title}</h2>
         {children}
       </div>
