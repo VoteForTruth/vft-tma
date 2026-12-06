@@ -1,7 +1,13 @@
 import { useState } from 'react';
 import { useTonAddress } from '@tonconnect/ui-react';
 
-import { ApiError, useStatement, type Statement, type UrlChange } from '@/api';
+import {
+  ApiError,
+  useStatement,
+  useWalletVotes,
+  type Statement,
+  type UrlChange,
+} from '@/api';
 import {
   CreateSheet,
   DeleteSheet,
@@ -201,6 +207,11 @@ function Header({
   const wallet = useTonAddress();
   // only the author, and only while nobody has answered (the contract checks it too)
   const isAuthor = !!wallet && sameAddress(statement.author, wallet);
+  // with the wallet's own vote here, the button changes it instead
+  const myVotes = useWalletVotes(wallet || null);
+  const voted = !!myVotes.data?.votes.some(
+    (v) => !v.deleted && sameAddress(v.statement, statement.address),
+  );
   const canDelete = isAuthor && statement.deletable;
   const lastChange = urlHistory[urlHistory.length - 1];
   const { result } = statement;
@@ -304,7 +315,13 @@ function Header({
                 : 'bg-con text-white',
           )}
         >
-          {statement.depth === 0 ? t.actions.boost : t.actions.support}
+          {statement.depth === 0
+            ? voted
+              ? t.vote.changeBoost
+              : t.actions.boost
+            : voted
+              ? t.vote.change
+              : t.actions.support}
         </button>
         <button
           type="button"

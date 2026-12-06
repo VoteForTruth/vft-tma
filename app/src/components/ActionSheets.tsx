@@ -79,21 +79,51 @@ export function VoteSheet({
   const wallet = useTonAddress();
   const votes = useWalletVotes(wallet || null);
   const { busy, submit } = useSubmit(onClose);
-  const [mode, setMode] = useState<'add' | 'revoke'>('add');
-  const [amountText, setAmountText] = useState('');
+  const [amountText, setAmountText] = useState<string | null>(null);
 
   const current = votes.data?.votes.find((v) =>
     sameAddress(v.statement, statement),
   );
-  const amount = parseGrams(amountText);
+  const had = current ? BigInt(current.amount) : 0n;
+
+  // with a vote already there, the field holds the new total, starting from
+  // the current amount: more adds, less takes back, 0 revokes it all
+  const text = amountText ?? (had > 0n ? formatGrams(had, 9) : '');
+  const amount = parseGrams(text);
+  const delta = amount === null ? null : amount - had;
   const valid =
-    amount !== null &&
-    amount > 0n &&
-    (mode === 'add' || !current || amount <= BigInt(current.amount));
+    delta !== null && delta !== 0n && (had > 0n || (amount ?? 0n) > 0n);
+
+  const effectLine = (
+    <p
+      className={cn(
+        'mb-3 text-sm font-medium',
+        effect === 'pro' && 'text-pro',
+        effect === 'con' && 'text-con',
+      )}
+    >
+      {effect === 'root'
+        ? t.vote.effectRoot
+        : effect === 'pro'
+          ? t.vote.effectPro
+          : t.vote.effectCon}
+    </p>
+  );
+
+  const send = () =>
+    submit(() =>
+      had === 0n || delta! > 0n
+        ? actions.vote(statement, had === 0n ? amount! : delta!)
+        : amount === 0n
+          ? actions.revoke(statement, 'all')
+          : actions.revoke(statement, -delta!),
+    );
 
   return (
     <Sheet title={t.vote.title} onClose={onClose}>
-      {current && (
+      {effectLine}
+
+      {had > 0n && current && (
         <div className="mb-3 rounded-xl bg-secondary p-3 text-sm">
           {t.vote.current}:{' '}
           <b>
@@ -105,66 +135,42 @@ export function VoteSheet({
         </div>
       )}
 
-      {current && (
-        <div className="mb-3 flex gap-1 rounded-xl bg-secondary p-1">
-          {(['add', 'revoke'] as const).map((m) => (
-            <button
-              key={m}
-              type="button"
-              onClick={() => setMode(m)}
-              className={cn(
-                'flex-1 rounded-lg py-1.5 text-sm',
-                mode === m ? 'bg-card' : 'text-hint',
-              )}
-            >
-              {m === 'add' ? t.vote.add : t.vote.revoke}
-            </button>
-          ))}
-        </div>
+      {had > 0n && (
+        <label className="mb-1 block text-[13px] text-hint">
+          {t.vote.newAmount}
+        </label>
       )}
-
-      {mode === 'add' && (
-        <p
-          className={cn(
-            'mb-3 text-sm font-medium',
-            effect === 'pro' && 'text-pro',
-            effect === 'con' && 'text-con',
-          )}
-        >
-          {effect === 'root'
-            ? t.vote.effectRoot
-            : effect === 'pro'
-              ? t.vote.effectPro
-              : t.vote.effectCon}
-        </p>
-      )}
-      <AmountInput value={amountText} onChange={setAmountText} />
-      {amountText && amount === null && (
+      <AmountInput value={text} onChange={setAmountText} />
+      {text && amount === null && (
         <p className="mt-1 text-sm text-destructive">
           {t.actions.invalidAmount}
         </p>
       )}
+
+      {/* what saving will do */}
+      {had > 0n && delta !== null && delta !== 0n && (
+        <p className="mt-2 text-sm">
+          {delta > 0n
+            ? t.vote.more(formatGrams(delta, 9))
+            : amount === 0n
+              ? t.vote.none
+              : t.vote.less(formatGrams(-delta, 9))}
+        </p>
+      )}
       <p className="mt-2 text-[13px] text-hint">
-        {mode === 'add' ? `${t.vote.hint} ${t.vote.gas}` : ''}
+        {had > 0n && delta !== null && delta < 0n
+          ? t.vote.lessHint
+          : `${t.vote.hint} ${t.vote.gas}`}
       </p>
-      {mode === 'add' && (
+      {(delta === null || delta >= 0n) && (
         <p className="mt-1 text-[13px] text-warn">{t.beta.vote}</p>
       )}
 
       <div className="mt-4 space-y-2">
-        <PrimaryButton
-          disabled={!valid || busy}
-          onClick={() =>
-            submit(() =>
-              mode === 'add'
-                ? actions.vote(statement, amount!)
-                : actions.revoke(statement, amount!),
-            )
-          }
-        >
-          {mode === 'add' ? t.vote.send : t.vote.revoke}
+        <PrimaryButton disabled={!valid || busy} onClick={send}>
+          {had > 0n ? t.vote.save : t.vote.send}
         </PrimaryButton>
-        {mode === 'revoke' && current && (
+        {had > 0n && (
           <button
             type="button"
             disabled={busy}
