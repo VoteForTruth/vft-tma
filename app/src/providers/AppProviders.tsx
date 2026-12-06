@@ -12,8 +12,8 @@ const tonConnectUI = {
   theme: THEME.DARK,
   colorsSet: {
     [THEME.DARK]: {
-      connectButton: { background: '#9a6bff', foreground: '#ffffff' },
-      accent: '#9a6bff',
+      connectButton: { background: '#4c19e6', foreground: '#ffffff' },
+      accent: '#4c19e6',
       background: {
         primary: '#141124',
         secondary: '#0e0c18',

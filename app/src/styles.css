@@ -13,7 +13,7 @@
   --color-foreground: #eeeaff;
   --color-hint: #8f88ad;
   --color-link: #b8a0ff;
-  --color-primary: #9a6bff;
+  --color-primary: var(--action);
   --color-primary-foreground: #ffffff;
   --color-secondary: #0e0c18;
   --color-card: #141124;
@@ -30,6 +30,9 @@
 
 :root {
   --bg: #07060d;
+  /* controls (buttons, active tabs, focus): deep blue-violet 15° from the
+     brand violet, the same as the landing's --action; the logo stays violet */
+  --action: #4c19e6;
   color-scheme: dark;
 }
 
@@ -54,10 +57,14 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* main buttons and the active tab: violet gradient with a glow */
+/* main buttons and the active tab: gradient of --action with a glow */
 .bg-primary {
-  background-image: linear-gradient(90deg, #7b3dff, #9a6bff);
-  box-shadow: 0 0 18px rgba(154, 107, 255, 0.4);
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--action), black 12%),
+    var(--action)
+  );
+  box-shadow: 0 0 18px color-mix(in srgb, var(--action) 45%, transparent);
 }
 
 /* cards: a thin border that lights up on touch */

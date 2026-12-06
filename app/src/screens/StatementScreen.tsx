@@ -80,7 +80,7 @@ export function StatementScreen({ address }: { address: string }) {
               'flex-1 rounded-lg py-1.5 text-sm',
               side === s
                 ? s === 'pro'
-                  ? 'bg-pro text-white'
+                  ? 'bg-pro text-background' /* light teal: dark text reads better */
                   : 'bg-con text-white'
                 : 'text-hint',
             )}
