@@ -2,6 +2,12 @@ import type { Messages } from './index';
 
 export const en: Messages = {
   appName: 'Vote For Truth',
+  beta: {
+    label: 'Beta',
+    notice:
+      'Vote with small amounts: the money can be taken back at any time, but the project is just starting.',
+    vote: 'Beta: vote with small amounts.',
+  },
   feed: {
     title: 'Questions',
     important: 'Important',

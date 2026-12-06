@@ -40,6 +40,12 @@ export function Feed() {
 
   return (
     <div className="space-y-3">
+      <p className="rounded-xl border border-warn/30 bg-warn/10 px-3 py-2 text-[13px] text-foreground/90">
+        <span className="mr-1.5 font-display font-semibold text-warn uppercase">
+          {t.beta.label}
+        </span>
+        {t.beta.notice}
+      </p>
       <button
         type="button"
         onClick={() => setAsking(true)}

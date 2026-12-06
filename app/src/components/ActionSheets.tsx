@@ -129,6 +129,9 @@ export function VoteSheet({
       <p className="mt-2 text-[13px] text-hint">
         {mode === 'add' ? `${t.vote.hint} ${t.vote.gas}` : ''}
       </p>
+      {mode === 'add' && (
+        <p className="mt-1 text-[13px] text-warn">{t.beta.vote}</p>
+      )}
 
       <div className="mt-4 space-y-2">
         <PrimaryButton
