@@ -39,7 +39,7 @@ export const en: Messages = {
       `${Math.round(share * 100)}% from ${top} ${top === 1 ? 'wallet' : 'wallets'}`,
     weightHint: 'A vote reaches its full weight in 7 days',
     boostHint:
-      'Raises the question in the feed. To answer it, support an argument for or against.',
+      'Raises the question in the feed. To answer it, support an argument for or against, or add your own.',
   },
   profile: {
     title: 'Profile',
