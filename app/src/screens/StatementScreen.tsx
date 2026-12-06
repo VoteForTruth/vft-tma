@@ -221,7 +221,7 @@ function Header({
             <ol className="mt-1 space-y-0.5">
               {urlHistory.map((h) => (
                 <li key={h.time} className="break-all">
-                  {formatDate(h.time, lang)} —{' '}
+                  {formatDate(h.time, lang)} –{' '}
                   {h.url ? (
                     <a
                       href={h.url}

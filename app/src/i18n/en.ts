@@ -72,7 +72,7 @@ export const en: Messages = {
     text: 'A short thesis',
     url: 'Link to the source (optional)',
     archiveTip:
-      'Tip: save the source to web.archive.org or archive.today and paste the archive link — it is harder to block and its content will not change.',
+      'Tip: save the source to web.archive.org or archive.today and paste the archive link: it is harder to block and its content will not change.',
     bytes: (n, max) => `${n} / ${max} bytes`,
     lang: 'Language',
     langAuto: 'detected from the text',
@@ -110,7 +110,7 @@ export const en: Messages = {
     history:
       'It disappears from the app, but its text stays in the blockchain transaction history forever.',
     confirm: 'Delete',
-    deletedVote: 'The author deleted this statement — take your vote back',
+    deletedVote: 'The author deleted this statement, take your vote back',
     withdraw: 'Withdraw',
   },
   donate: {

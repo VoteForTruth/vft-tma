@@ -70,7 +70,7 @@ export default function App({ inTelegram }: { inTelegram: boolean }) {
           <button
             type="button"
             onClick={() => navigate({ name: 'feed' })}
-            className="flex min-w-0 items-center gap-2 text-[17px] font-semibold"
+            className="flex min-w-0 items-center gap-2 font-display text-[17px] font-semibold"
             aria-label={t.appName}
           >
             <Logo />
