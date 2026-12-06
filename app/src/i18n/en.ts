@@ -33,10 +33,13 @@ export const en: Messages = {
   },
   votes: {
     voters: (n) => `${n} ${n === 1 ? 'voter' : 'voters'}`,
+    interested: (n) => `${n} interested`,
     arguments: (n) => `${n} ${n === 1 ? 'argument' : 'arguments'}`,
     concentration: (share, top) =>
       `${Math.round(share * 100)}% from ${top} ${top === 1 ? 'wallet' : 'wallets'}`,
     weightHint: 'A vote reaches its full weight in 7 days',
+    boostHint:
+      'Raises the question in the feed. To answer it, support an argument for or against.',
   },
   profile: {
     title: 'Profile',
@@ -51,6 +54,7 @@ export const en: Messages = {
   },
   actions: {
     support: 'Support',
+    boost: '⬆ Boost',
     donate: 'Donate',
     share: 'Share',
     addPro: '+ Pro argument',
@@ -72,6 +76,9 @@ export const en: Messages = {
     send: 'Vote',
     hint: 'The money stays yours: you can take it back at any time. A vote reaches its full weight in 7 days.',
     gas: '0.1 GRAM more covers network fees, the rest comes back',
+    effectRoot: 'Your vote raises the question in the feed.',
+    effectPro: 'Your vote adds weight to the “for” side.',
+    effectCon: 'Your vote adds weight to the “against” side.',
   },
   create: {
     root: 'New question',

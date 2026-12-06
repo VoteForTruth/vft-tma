@@ -11,7 +11,7 @@ import {
 } from '@/components/ActionSheets';
 import { PendingList } from '@/components/Pending';
 import { ResultBar } from '@/components/ResultBar';
-import { StatementCard } from '@/components/StatementCard';
+import { StatementCard, VoteStats } from '@/components/StatementCard';
 import { Empty, LoadError, Loading } from '@/components/State';
 import {
   CURRENCY,
@@ -139,6 +139,7 @@ export function StatementScreen({ address }: { address: string }) {
       {sheet?.kind === 'vote' && (
         <VoteSheet
           statement={statement.address}
+          effect={statement.depth === 0 ? 'root' : statement.side}
           onClose={() => setSheet(null)}
         />
       )}
@@ -202,7 +203,7 @@ function Header({
   const isAuthor = !!wallet && sameAddress(statement.author, wallet);
   const canDelete = isAuthor && statement.deletable;
   const lastChange = urlHistory[urlHistory.length - 1];
-  const { votes, result } = statement;
+  const { result } = statement;
 
   const share = async () => {
     if (await shareStatement(statement.address, statement.text))
@@ -270,10 +271,7 @@ function Header({
       )}
 
       <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[13px] text-hint">
-        <span>
-          {formatGrams(votes.amount)} {CURRENCY}
-        </span>
-        <span>{t.votes.voters(votes.voters)}</span>
+        <VoteStats statement={statement} />
         <span>
           {t.statement.author}: {shortAddress(statement.author)}
         </span>
@@ -292,12 +290,21 @@ function Header({
       </div>
 
       <div className="mt-4 grid grid-cols-3 gap-2 text-sm font-medium">
+        {/* a question is raised in the feed; an argument adds weight to its
+            side, so its button has the side's color */}
         <button
           type="button"
           onClick={onVote}
-          className="rounded-xl bg-primary py-2.5 text-primary-foreground"
+          className={cn(
+            'rounded-xl py-2.5',
+            statement.depth === 0
+              ? 'bg-primary text-primary-foreground'
+              : statement.side === 'pro'
+                ? 'bg-pro text-background'
+                : 'bg-con text-white',
+          )}
         >
-          {t.actions.support}
+          {statement.depth === 0 ? t.actions.boost : t.actions.support}
         </button>
         <button
           type="button"
@@ -314,6 +321,10 @@ function Header({
           {t.actions.share}
         </button>
       </div>
+
+      {statement.depth === 0 && (
+        <p className="mt-2 text-xs text-hint">{t.votes.boostHint}</p>
+      )}
 
       {isAuthor && (
         <div className="mt-2 flex gap-2 text-sm">

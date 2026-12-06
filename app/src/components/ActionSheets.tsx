@@ -66,9 +66,12 @@ function AmountInput({
 
 export function VoteSheet({
   statement,
+  effect,
   onClose,
 }: {
   statement: string;
+  // what the vote does: raises a question, or adds weight to a side
+  effect: 'root' | 'pro' | 'con';
   onClose: () => void;
 }) {
   const { t } = useI18n();
@@ -120,6 +123,21 @@ export function VoteSheet({
         </div>
       )}
 
+      {mode === 'add' && (
+        <p
+          className={cn(
+            'mb-3 text-sm font-medium',
+            effect === 'pro' && 'text-pro',
+            effect === 'con' && 'text-con',
+          )}
+        >
+          {effect === 'root'
+            ? t.vote.effectRoot
+            : effect === 'pro'
+              ? t.vote.effectPro
+              : t.vote.effectCon}
+        </p>
+      )}
       <AmountInput value={amountText} onChange={setAmountText} />
       {amountText && amount === null && (
         <p className="mt-1 text-sm text-destructive">

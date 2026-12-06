@@ -49,19 +49,50 @@ export function StatementCard({
       )}
 
       <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[13px] text-hint">
-        <span>
-          {formatGrams(votes.amount)} {CURRENCY}
-        </span>
-        <span>{t.votes.voters(votes.voters)}</span>
+        <VoteStats statement={statement} />
         {args.pro + args.con > 0 && (
           <span>{t.votes.arguments(args.pro + args.con)}</span>
         )}
-        {concentrated && (
+        {concentrated && statement.depth > 0 && (
           <span className="text-warn">
             ⚠ {t.votes.concentration(votes.top3_share, 3)}
           </span>
         )}
       </div>
     </button>
+  );
+}
+
+// Money and people of a statement. A question is answered by votes for its
+// arguments (the voters); votes for the question itself only raise it in the
+// feed (the interested). An argument's own votes are its support.
+export function VoteStats({ statement }: { statement: Statement }) {
+  const { t } = useI18n();
+  const { votes, result } = statement;
+
+  if (statement.depth > 0)
+    return (
+      <>
+        <span>
+          {formatGrams(votes.amount)} {CURRENCY}
+        </span>
+        <span>{t.votes.voters(votes.voters)}</span>
+      </>
+    );
+
+  const answered = BigInt(result.pro_amount) + BigInt(result.con_amount);
+  return (
+    <>
+      <span>
+        {formatGrams(answered)} {CURRENCY}
+      </span>
+      <span>{t.votes.voters(result.voters ?? 0)}</span>
+      {BigInt(votes.amount) > 0n && (
+        <span>
+          ⬆ {formatGrams(votes.amount)} {CURRENCY} ·{' '}
+          {t.votes.interested(votes.voters)}
+        </span>
+      )}
+    </>
   );
 }

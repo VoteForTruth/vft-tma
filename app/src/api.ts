@@ -18,6 +18,9 @@ export interface Result {
   con_weight: string;
   pro_amount: string;
   con_amount: string;
+  // distinct wallets voting for the direct arguments: those who answer;
+  // missing on an older indexer
+  voters?: number;
 }
 
 export interface Statement {
