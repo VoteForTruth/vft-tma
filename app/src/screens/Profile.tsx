@@ -4,6 +4,7 @@ import { useState, type ReactNode } from 'react';
 import { useWalletStatements, useWalletVotes, type WalletVote } from '@/api';
 import { StatementCard } from '@/components/StatementCard';
 import { Empty, Loading } from '@/components/State';
+import { config } from '@/config';
 import { CURRENCY, formatGrams } from '@/format';
 import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
@@ -17,7 +18,13 @@ export function Profile() {
   const votes = useWalletVotes(wallet || null);
   const statements = useWalletStatements(wallet || null);
 
-  if (!wallet) return <Empty text={t.profile.connect} />;
+  if (!wallet)
+    return (
+      <div className="space-y-5">
+        <Empty text={t.profile.connect} />
+        <Community />
+      </div>
+    );
 
   const donated = (statements.data?.statements ?? []).reduce(
     (sum, s) => sum + BigInt(s.donations),
@@ -86,7 +93,25 @@ export function Profile() {
           </div>
         </Section>
       )}
+
+      <Community />
     </div>
+  );
+}
+
+// The public group in Telegram: opinions, ideas and questions about the project.
+function Community() {
+  const { t } = useI18n();
+  return (
+    <a
+      href={config.communityLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="block rounded-2xl bg-card p-4 active:opacity-70"
+    >
+      <p className="text-[15px] text-link">{t.profile.community}</p>
+      <p className="mt-1 text-[13px] text-hint">{t.profile.communityHint}</p>
+    </a>
   );
 }
 

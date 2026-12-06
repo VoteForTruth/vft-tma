@@ -12,4 +12,7 @@ export const config = {
     `${window.location.origin}/tonconnect-manifest.json`,
   // t.me link of the Mini App, used for share links: https://t.me/<bot>/<app>
   appLink: import.meta.env.VITE_APP_LINK ?? '',
+  // public Telegram group for opinions, ideas and questions (as Ether's
+  // @etherapp_chat); a link in the profile
+  communityLink: 'https://t.me/VoteForTruthChat',
 };

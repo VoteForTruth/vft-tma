@@ -46,6 +46,8 @@ export const ru = {
     donations: 'Полученные донаты',
     nothing: 'Пока ничего нет',
     weight: 'вес',
+    community: 'Обсуждение в Telegram',
+    communityHint: 'Мнения, идеи и вопросы о проекте',
   },
   actions: {
     support: 'Поддержать',

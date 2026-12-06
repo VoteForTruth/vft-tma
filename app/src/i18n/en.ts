@@ -46,6 +46,8 @@ export const en: Messages = {
     donations: 'Donations received',
     nothing: 'Nothing yet',
     weight: 'weight',
+    community: 'Discussion in Telegram',
+    communityHint: 'Opinions, ideas and questions about the project',
   },
   actions: {
     support: 'Support',
