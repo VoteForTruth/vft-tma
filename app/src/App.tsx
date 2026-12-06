@@ -21,13 +21,13 @@ function Logo() {
         fill="none"
         stroke="#fff"
         strokeWidth={2}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeLinecap="butt"
+        strokeLinejoin="miter"
         aria-hidden
       >
         <path d="M5 4 12 19 19 4" />
-        <path d="M2.5 4h5" />
-        <path d="M16.5 4h5" />
+        <path d="M1 4h8" />
+        <path d="M15 4h8" />
         <path d="M9 21h6" stroke="#0e0c18" />
       </svg>
     </span>
