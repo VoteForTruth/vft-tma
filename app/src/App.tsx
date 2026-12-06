@@ -55,14 +55,14 @@ export default function App({ inTelegram }: { inTelegram: boolean }) {
     <div className="mx-auto min-h-screen max-w-xl px-4 pt-3 pb-8 lg:max-w-5xl lg:px-6">
       <header className="mb-3 flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
-          {/* in-app back arrow only in a wide browser: Telegram has its own back
-              button, a narrow browser its own back gesture, and the header
-              has no room for it next to the wallet button */}
+          {/* in-app back arrow in the browser: Telegram has its own back
+              button; a phone's back gesture is not obvious, so it is shown on
+              narrow screens too (the brand name hides there, leaving room) */}
           {!isRoot && !inTelegram && (
             <button
               type="button"
               onClick={() => window.history.back()}
-              className="hidden text-link min-[430px]:inline"
+              className="px-1 text-lg leading-none text-link"
               aria-label="Back"
             >
               ←
