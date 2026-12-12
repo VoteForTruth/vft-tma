@@ -16,7 +16,7 @@ const launch = initTelegram();
 if (launch.startParam && !window.location.hash) {
   navigate({ name: 'statement', address: launch.startParam });
 } else {
-  // a shared web link (…/app/#/s/<address>) opened in a fresh tab: put the
+  // a shared web link (app.votefortruth.org/#/s/<address>) opened in a fresh tab: put the
   // feed under it, so "back" leads to the feed and not out of the app (the
   // logo leads to the landing)
   const start = parseRoute(window.location.hash);

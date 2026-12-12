@@ -54,13 +54,13 @@ function buildTonConnectManifest(appUrl: string): Plugin {
   };
 }
 
-export default defineConfig(({ command, mode }) => {
+export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, projectRoot, 'VITE_');
   return {
     root: 'app',
-    // production lives at https://votefortruth.org/app/ (like /app of Ether and
-    // Aida); development and tunnels serve it from the root
-    base: command === 'build' ? '/app/' : '/',
+    // served from the root everywhere: production is https://app.votefortruth.org
+    // (its own subdomain since 2026-12-12), development and tunnels too
+    base: '/',
     envDir: projectRoot,
     envPrefix: ['VITE_', 'TONCENTER_'],
     plugins: [
