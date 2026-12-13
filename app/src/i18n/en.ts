@@ -64,6 +64,7 @@ export const en: Messages = {
     sent: 'Transaction sent, the data will update in a few seconds',
     failed: 'Could not send the transaction',
     copied: 'Link copied',
+    openInTelegram: 'Open in Telegram',
     invalidAmount: 'Enter an amount, e.g. 1.5',
   },
   vote: {

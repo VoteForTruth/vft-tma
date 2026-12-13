@@ -2,11 +2,16 @@ import { isTMA, shareURL } from '@tma.js/sdk-react';
 
 import { config } from './config';
 
-// A link that opens the statement: inside Telegram through the Mini App
-// (t.me/<bot>/<app>?startapp=<address>), otherwise the web version.
+// The web link of a statement: the main one to share, it opens for anyone,
+// with or without Telegram (in Telegram's own share dialog too).
 export function statementLink(address: string): string {
-  if (config.appLink) return `${config.appLink}?startapp=${address}`;
-  return `${window.location.origin}${window.location.pathname}#/s/${address}`;
+  return `${window.location.origin}/#/s/${address}`;
+}
+
+// The same statement in the Mini App (t.me/<bot>?startapp=<address>), for
+// those whose wallet is in Telegram; empty if the build has no bot link.
+export function telegramLink(address: string): string {
+  return config.appLink ? `${config.appLink}?startapp=${address}` : '';
 }
 
 // Opens the Telegram share dialog, or copies the link in a regular browser.

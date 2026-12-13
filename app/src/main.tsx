@@ -12,8 +12,10 @@ import { initTelegram } from './telegram';
 
 const launch = initTelegram();
 
-// t.me/<bot>/<app>?startapp=<address> opens a statement directly
-if (launch.startParam && !window.location.hash) {
+// t.me/<bot>?startapp=<address> opens a statement directly. Telegram passes
+// its launch parameters in the hash (#tgWebAppData=…), so the hash is never
+// empty here: only an app route (#/…) means the user is already somewhere.
+if (launch.startParam && !window.location.hash.startsWith('#/')) {
   navigate({ name: 'statement', address: launch.startParam });
 } else {
   // a shared web link (app.votefortruth.org/#/s/<address>) opened in a fresh tab: put the

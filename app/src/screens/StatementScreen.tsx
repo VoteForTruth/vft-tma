@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { useTonAddress } from '@tonconnect/ui-react';
+import { isTMA } from '@tma.js/sdk-react';
 import {
   ArrowBigUp,
   HandCoins,
   Heart,
   Link,
   Plus,
+  Send,
   Share2,
   Trash2,
 } from 'lucide-react';
@@ -38,7 +40,7 @@ import {
 import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
 import { navigate } from '@/router';
-import { shareStatement } from '@/share';
+import { shareStatement, telegramLink } from '@/share';
 import { useToast } from '@/components/Toast';
 
 type OpenSheet =
@@ -226,6 +228,8 @@ function Header({
   const canDelete = isAuthor && statement.deletable;
   const lastChange = urlHistory[urlHistory.length - 1];
   const { result } = statement;
+  // in the browser: the same statement in the Mini App, for a wallet in Telegram
+  const tgLink = isTMA() ? '' : telegramLink(statement.address);
 
   const share = async () => {
     if (await shareStatement(statement.address, statement.text))
@@ -359,6 +363,18 @@ function Header({
 
       {statement.depth === 0 && (
         <p className="mt-2 text-xs text-hint">{t.votes.boostHint}</p>
+      )}
+
+      {tgLink && (
+        <a
+          href={tgLink}
+          target="_blank"
+          rel="noopener"
+          className="mt-2 inline-flex items-center gap-1.5 text-sm text-link"
+        >
+          <Send size={14} className="shrink-0" />
+          {t.actions.openInTelegram}
+        </a>
       )}
 
       {isAuthor && (
