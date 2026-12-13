@@ -18,8 +18,8 @@ export const en: Messages = {
     allLangs: 'All languages',
   },
   statement: {
-    pro: 'Pro',
-    con: 'Con',
+    pro: 'For',
+    con: 'Against',
     noArguments: 'No arguments yet',
     source: 'Source',
     author: 'Author',
@@ -57,8 +57,8 @@ export const en: Messages = {
     boost: 'Boost',
     donate: 'Donate',
     share: 'Share',
-    addPro: 'Pro argument',
-    addCon: 'Con argument',
+    addPro: 'Argument for',
+    addCon: 'Argument against',
     ask: 'Ask a question',
     cancel: 'Cancel',
     sent: 'Transaction sent, the data will update in a few seconds',
@@ -90,8 +90,8 @@ export const en: Messages = {
   },
   create: {
     root: 'New question',
-    pro: 'Pro argument',
-    con: 'Con argument',
+    pro: 'Argument for',
+    con: 'Argument against',
     text: 'A short thesis',
     url: 'Link to the source (optional)',
     archiveTip:

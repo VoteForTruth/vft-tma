@@ -16,5 +16,9 @@ export const config = {
   // @etherapp_chat); a link in the profile
   communityLink: 'https://t.me/VoteForTruthChat',
   // the landing: what the project is and how it works; the logo in the header
-  landingUrl: 'https://votefortruth.org/',
+  // leads to it in the interface language (English is the main one)
+  landingUrl: {
+    en: 'https://votefortruth.org/',
+    ru: 'https://votefortruth.org/ru/',
+  },
 };

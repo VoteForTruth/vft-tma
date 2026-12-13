@@ -71,7 +71,7 @@ export default function App({ inTelegram }: { inTelegram: boolean }) {
           {/* the logo leads to the landing: what the project is and how it
               works; the feed is one step back */}
           <a
-            href={config.landingUrl}
+            href={config.landingUrl[lang]}
             target="_blank"
             rel="noopener"
             className="flex min-w-0 items-center gap-2 font-display text-[17px] font-semibold"
